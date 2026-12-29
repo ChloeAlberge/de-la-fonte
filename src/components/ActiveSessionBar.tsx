@@ -1,33 +1,18 @@
-import { useState } from 'react';
-import { getActiveSession, startSession, endSession } from '../storage/sessionStorage';
+import type { Session } from '../models/session';
 
 interface ActiveSessionBarProps {
-  onSessionChange: () => void;
+  session: Session | null;
+  onStart: () => void;
+  onEnd: () => void;
 }
 
-export function ActiveSessionBar({ onSessionChange }: ActiveSessionBarProps) {
-  const [activeSession, setActiveSession] = useState(() => getActiveSession());
-
-  function handleStart() {
-    const session = startSession();
-    setActiveSession(session);
-    onSessionChange();
-  }
-
-  function handleEnd() {
-    if (!activeSession) return;
-
-    endSession(activeSession.id);
-    setActiveSession(null);
-    onSessionChange();
-  }
-
-  if (!activeSession) {
+export function ActiveSessionBar({ session, onStart, onEnd }: ActiveSessionBarProps) {
+  if (!session) {
     return (
       <div className="session-indicator">
         <div className="session-status-row">
           <span className="session-dot" />
-          <button onClick={handleStart}>Démarrer une séance</button>
+          <button onClick={onStart}>Démarrer une séance</button>
         </div>
       </div>
     );
@@ -38,10 +23,11 @@ export function ActiveSessionBar({ onSessionChange }: ActiveSessionBarProps) {
       <div className="session-status-row">
         <span className="session-dot active" />
         <span className="session-status-text">
-          Séance en cours depuis {new Date(activeSession.startedAt).toLocaleTimeString()}
+          {session.programName ?? 'Séance'} en cours depuis{' '}
+          {new Date(session.startedAt).toLocaleTimeString()}
         </span>
       </div>
-      <button onClick={handleEnd}>Terminer la séance</button>
+      <button onClick={onEnd}>Terminer la séance</button>
     </div>
   );
 }

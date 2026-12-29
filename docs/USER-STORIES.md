@@ -60,10 +60,9 @@
 - **US15 (epic)** : En tant qu'utilisateur, je veux créer des programmes de séance et les lancer autant de fois que je veux afin de gagner du temps à la salle et de garder l'historique de mes performances.
   - **US15.1** ✅ : Modèle et stockage des programmes (répétitions, temps d'effort et repos facultatifs)
   - **US15.2** ✅ : Création et modification d'un programme dans l'app
-  - **US15.3** : Démarrage d'une séance avec ou sans programme
-  - **US15.4** : Déroulé de la séance (formulaire prérempli avec la dernière performance, durée des séries)
-  - **US15.5** : Chrono effort / repos
-  - **US15.6** : Historique par programme
+  - **US15.3** ✅ : Lancement et déroulé d'un programme (formulaire prérempli avec la dernière performance, durée des séries)
+  - **US15.4** : Chrono effort / repos
+  - **US15.5** : Historique par programme
 
 ## Backlog V2 (hors périmètre proche)
 
