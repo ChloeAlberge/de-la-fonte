@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { formatDuration } from '../models/duration';
 import { describeProgramExercise, type Program, type ProgramExercise } from '../models/program';
 import { describeStrengthSeries, type Series, type StrengthSeries } from '../models/series';
 import { filterBySession, findLastPerformance } from '../stats/seriesStats';
+import { unlockSound } from '../device/signal';
+import { ExerciseTimer } from './ExerciseTimer';
 import { Modal } from './Modal';
 import { SeriesForm } from './SeriesForm';
 
@@ -19,6 +22,8 @@ export function ProgramSessionPanel({
   onSeriesAdded,
 }: ProgramSessionPanelProps) {
   const [selected, setSelected] = useState<ProgramExercise | null>(null);
+  // L'id change à chaque lancement pour repartir d'un chrono neuf
+  const [timer, setTimer] = useState<{ id: number; exercise: ProgramExercise } | null>(null);
 
   const sessionSeries = filterBySession(series, sessionId);
 
@@ -31,6 +36,11 @@ export function ProgramSessionPanel({
 
   function getLastPerformance(exercise: ProgramExercise): StrengthSeries | null {
     return findLastPerformance(series, exercise.exerciseName, exercise.equipmentType);
+  }
+
+  function startTimer(exercise: ProgramExercise) {
+    unlockSound();
+    setTimer((previous) => ({ id: (previous?.id ?? 0) + 1, exercise }));
   }
 
   function handleSeriesAdded() {
@@ -75,12 +85,33 @@ export function ProgramSessionPanel({
                   <button onClick={() => setSelected(exercise)}>
                     {isDone ? '+ Ajouter une série' : 'Saisir'}
                   </button>
+                  {exercise.workSeconds !== null ? (
+                    <button onClick={() => startTimer(exercise)}>Chrono</button>
+                  ) : (
+                    exercise.restSeconds !== null && (
+                      <button onClick={() => startTimer(exercise)}>
+                        Repos {formatDuration(exercise.restSeconds)}
+                      </button>
+                    )
+                  )}
                 </div>
               </li>
             );
           })}
         </ul>
       </div>
+
+      {timer && (
+        <ExerciseTimer
+          key={timer.id}
+          exercise={timer.exercise}
+          onLog={() => {
+            setSelected(timer.exercise);
+            setTimer(null);
+          }}
+          onClose={() => setTimer(null)}
+        />
+      )}
 
       {selected && (
         <Modal onClose={() => setSelected(null)}>
