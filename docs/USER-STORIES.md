@@ -61,7 +61,7 @@
   - **US15.1** ✅ : Modèle et stockage des programmes (répétitions, temps d'effort et repos facultatifs)
   - **US15.2** ✅ : Création et modification d'un programme dans l'app
   - **US15.3** ✅ : Lancement et déroulé d'un programme (formulaire prérempli avec la dernière performance, durée des séries)
-  - **US15.4** : Chrono effort / repos
+  - **US15.4** ✅ : Chrono effort / repos
   - **US15.5** : Historique par programme
 
 ## Backlog V2 (hors périmètre proche)

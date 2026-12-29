@@ -353,6 +353,53 @@ input:focus {
   margin: 1rem 0;
 }
 
+/* Chrono : fixé en bas de l'écran, sous les modales */
+.timer-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
+  background: var(--color-deep);
+  border-top: 3px solid var(--timer-color);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  --timer-color: var(--color-neon-cyan);
+}
+
+.timer-dock.timer-work {
+  --timer-color: var(--color-magenta);
+}
+
+.timer-dock.timer-prep {
+  --timer-color: var(--color-chrome);
+}
+
+.timer-exercise {
+  color: var(--color-chrome);
+  font-size: 0.9rem;
+}
+
+.timer-phase {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--timer-color);
+}
+
+.timer-countdown {
+  font-family: var(--font-data);
+  font-size: 4.5rem;
+  line-height: 1.1;
+  color: var(--color-text);
+  text-shadow: 0 0 16px var(--timer-color);
+}
+
+/* Évite que le chrono masque le bas de la page */
+body:has(.timer-dock) {
+  padding-bottom: 16rem;
+}
+
 /* ==========================================================================
    3. MODALES TERMINAL — overlay, formulaires phosphore vert (US12.4)
    ========================================================================== */
