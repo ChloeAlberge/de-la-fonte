@@ -1,3 +1,4 @@
+import type { Program } from '../models/program';
 import type { Session } from '../models/session';
 
 const SESSION_STORAGE_KEY = 'de-la-fonte:sessions';
@@ -12,7 +13,7 @@ export function getActiveSession(): Session | null {
   return getAllSessions().find((s) => s.endedAt === null) ?? null;
 }
 
-export function startSession(): Session {
+export function startSession(program?: Pick<Program, 'id' | 'name'>): Session {
   const active = getActiveSession();
   if (active) {
     throw new Error('Une séance est déjà en cours');
@@ -22,6 +23,7 @@ export function startSession(): Session {
     id: crypto.randomUUID(),
     startedAt: new Date().toISOString(),
     endedAt: null,
+    ...(program && { programId: program.id, programName: program.name }),
   };
 
   const all = getAllSessions();

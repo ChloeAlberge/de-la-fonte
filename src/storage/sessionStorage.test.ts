@@ -19,6 +19,12 @@ describe('sessionStorage', () => {
     expect(getActiveSession()?.id).toBe(session.id);
   });
 
+  it('garde l’identifiant et le nom du programme lancé', () => {
+    startSession({ id: 'p1', name: 'Séance dos' });
+
+    expect(getActiveSession()).toMatchObject({ programId: 'p1', programName: 'Séance dos' });
+  });
+
   it('refuse de démarrer une deuxième séance si une est déjà active', () => {
     startSession();
 

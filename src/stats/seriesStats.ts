@@ -1,4 +1,4 @@
-import type { Series } from "../models/series";
+import type { EquipmentType, Series, StrengthSeries } from "../models/series";
 
 export function getUniqueExerciseNames(series: Series[]): string[] {
   const names = series.map((s) => s.exerciseName);
@@ -168,4 +168,30 @@ export function computeProgressionForExercise(
 
 export function filterByDate(series: Series[], date: string): Series[] {
   return series.filter((s) => s.performedAt.startsWith(date));
+}
+
+export function filterBySession(
+  series: Series[],
+  sessionId: string,
+): Series[] {
+  return series.filter((s) => s.sessionId === sessionId);
+}
+
+// Le type d'équipement compte : un poids sur machine ne vaut pas un poids libre.
+export function findLastPerformance(
+  series: Series[],
+  exerciseName: string,
+  equipmentType: EquipmentType,
+): StrengthSeries | null {
+  return series
+    .filter(
+      (s): s is StrengthSeries =>
+        s.kind === "strength" &&
+        s.exerciseName === exerciseName &&
+        s.equipmentType === equipmentType,
+    )
+    .reduce<StrengthSeries | null>(
+      (last, s) => (last === null || s.performedAt >= last.performedAt ? s : last),
+      null,
+    );
 }

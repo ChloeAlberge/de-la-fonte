@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatDuration } from '../models/duration';
 import type { Series, EquipmentType } from '../models/series';
 import { updateSeries, deleteSeries } from '../storage/seriesStorage';
 
@@ -71,7 +72,8 @@ function SeriesListItem({ entry, onChanged }: { entry: Series; onChanged: () => 
         {entry.kind === 'strength' ? (
           <>
             {entry.weightKg !== null ? `${entry.weightKg}kg` : 'poids du corps'}
-            {entry.reps !== null && ` × ${entry.reps} reps`} × {entry.setsCount} série(s)
+            {entry.reps !== null && ` × ${entry.reps} reps`}
+            {entry.durationSec ? ` × ${formatDuration(entry.durationSec)}` : ''} × {entry.setsCount} série(s)
           </>
         ) : (
           <>
@@ -113,6 +115,10 @@ function SeriesEditForm({
     entry.kind === 'strength' ? String(entry.setsCount) : '1'
   );
 
+  const [durationSec, setDurationSec] = useState(
+    entry.kind === 'strength' ? String(entry.durationSec ?? '') : ''
+  );
+
   const [distanceKm, setDistanceKm] = useState(
     entry.kind === 'cardio' && entry.distanceKm !== null ? String(entry.distanceKm) : ''
   );
@@ -128,6 +134,7 @@ function SeriesEditForm({
         weightKg: weightKg === '' ? null : Number(weightKg),
         reps: reps === '' ? null : Number(reps),
         setsCount: Number(setsCount),
+        durationSec: durationSec === '' ? null : Number(durationSec),
       });
     } else {
       updateSeries(entry.id, {
@@ -154,6 +161,7 @@ function SeriesEditForm({
           <input type="number" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} placeholder="poids (kg)" />
           <input type="number" value={reps} onChange={(e) => setReps(e.target.value)} placeholder="reps" />
           <input type="number" value={setsCount} onChange={(e) => setSetsCount(e.target.value)} placeholder="séries" />
+          <input type="number" value={durationSec} onChange={(e) => setDurationSec(e.target.value)} placeholder="durée (s)" />
         </>
       ) : (
         <>

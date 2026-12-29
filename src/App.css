@@ -1,7 +1,7 @@
 /* ==========================================================================
    1. FONDATIONS — variables, reset, typo de base (US12.1)
    ========================================================================== */
- 
+
 :root {
   --color-void: #0f1420;
   --color-deep: #050813;
@@ -10,21 +10,21 @@
   --color-magenta: #ff2d95;
   --color-chrome: #9aa5b8;
   --color-text: #eef2fb;
- 
+
   --color-terminal-bg: #0a0a0a;
   --color-terminal-green: #33ff66;
   --color-terminal-green-dim: #1a8033;
- 
+
   --font-display: "Orbitron", sans-serif;
   --font-body: "Chakra Petch", sans-serif;
   --font-data: "Share Tech Mono", monospace;
   --font-terminal: "VT323", monospace;
 }
- 
+
 * {
   box-sizing: border-box;
 }
- 
+
 body {
   margin: 0;
   padding: 0 0.75rem;
@@ -33,7 +33,7 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
 }
- 
+
 body::before {
   content: "";
   position: fixed;
@@ -45,7 +45,7 @@ body::before {
   pointer-events: none;
   z-index: -1;
 }
- 
+
 body::after {
   content: "";
   position: fixed;
@@ -58,18 +58,18 @@ body::after {
   pointer-events: none;
   z-index: 50;
 }
- 
+
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
   letter-spacing: 0.05em;
 }
- 
+
 a {
   color: var(--color-neon-cyan);
 }
- 
+
 button {
   min-height: 44px;
   padding: 0.5rem 1rem;
@@ -79,13 +79,13 @@ button {
     box-shadow 150ms ease,
     border-color 150ms ease;
 }
- 
+
 button:hover,
 button:focus-visible {
   box-shadow: 0 0 10px rgba(39, 176, 255, 0.7);
   border-color: var(--color-neon-cyan);
 }
- 
+
 label {
   display: block;
   margin: 0.9rem 0 0.4rem;
@@ -94,7 +94,7 @@ label {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
- 
+
 select,
 input:not([type="radio"]) {
   min-height: 44px;
@@ -106,14 +106,14 @@ input:not([type="radio"]) {
   border-radius: 4px;
   font-family: var(--font-body);
 }
- 
+
 select:focus,
 input:focus {
   outline: none;
   border-color: var(--color-neon-cyan);
   box-shadow: 0 0 6px rgba(39, 176, 255, 0.5);
 }
- 
+
 .text-chrome {
   background: linear-gradient(
     180deg,
@@ -126,11 +126,11 @@ input:focus {
   background-clip: text;
   color: transparent;
 }
- 
+
 /* ==========================================================================
    2. DASHBOARD HUD — header, séance, panels, stats, historique (US12.2)
    ========================================================================== */
- 
+
 .app-header {
   display: flex;
   flex-direction: column;
@@ -139,7 +139,7 @@ input:focus {
   padding: 1.25rem 1rem;
   border-bottom: 1px solid var(--color-chrome);
 }
- 
+
 .app-header h1 {
   font-size: 1.4rem;
   color: var(--color-neon-cyan);
@@ -148,27 +148,27 @@ input:focus {
   display: flex;
   align-items: center;
 }
- 
+
 .pixel-lifter {
   display: inline-block;
   vertical-align: middle;
   margin-left: 0.5rem;
   image-rendering: pixelated;
 }
- 
+
 .pixel-lifter-frame-a,
 .pixel-lifter-frame-b {
   fill: var(--color-neon-cyan);
 }
- 
+
 .pixel-lifter-frame-a {
   animation: lifter-toggle-a 800ms steps(1, end) infinite;
 }
- 
+
 .pixel-lifter-frame-b {
   animation: lifter-toggle-b 800ms steps(1, end) infinite;
 }
- 
+
 .session-indicator {
   display: flex;
   flex-direction: column;
@@ -179,27 +179,30 @@ input:focus {
   width: 100%;
   margin: 1.25rem 0.75rem 0.75rem;
 }
- 
+
 .session-status-row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
- 
-.session-indicator button {
+
+.session-indicator button,
+.launch-button {
   background: rgba(255, 45, 149, 0.25);
   border: 2px solid var(--color-magenta);
   color: var(--color-text);
   font-weight: 700;
   box-shadow: 0 0 12px rgba(255, 45, 149, 0.5);
 }
- 
+
 .session-indicator button:hover,
-.session-indicator button:focus-visible {
+.session-indicator button:focus-visible,
+.launch-button:hover,
+.launch-button:focus-visible {
   background: rgba(255, 45, 149, 0.35);
   box-shadow: 0 0 18px rgba(255, 45, 149, 0.8);
 }
- 
+
 .session-dot {
   width: 16px;
   height: 16px;
@@ -207,19 +210,19 @@ input:focus {
   background: var(--color-chrome);
   flex-shrink: 0;
 }
- 
+
 .session-dot.active {
   background: var(--color-neon-violet);
   box-shadow: 0 0 8px var(--color-neon-violet);
   animation: pulse 1.6s ease-in-out infinite;
 }
- 
+
 .session-status-text {
   font-size: 1.1rem;
   color: var(--color-text);
   text-shadow: 0 0 6px rgba(238, 242, 251, 0.4);
 }
- 
+
 .panel {
   background: var(--color-deep);
   border: 1px solid var(--color-chrome);
@@ -228,7 +231,7 @@ input:focus {
   margin: 1.25rem 0.75rem;
   animation: panel-glow 3.5s ease-in-out infinite;
 }
- 
+
 .panel h2,
 .panel h3 {
   font-size: 1rem;
@@ -238,37 +241,37 @@ input:focus {
   margin-top: 0;
   margin-bottom: 1rem;
 }
- 
+
 .stats-grid + h3 {
   margin-top: 1.75rem;
 }
- 
+
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
 }
- 
+
 .stat-tile {
   background: var(--color-void);
   border: 1px solid var(--color-neon-cyan);
   border-radius: 4px;
   padding: 0.9rem;
 }
- 
+
 .stat-tile .stat-label {
   font-size: 0.75rem;
   color: var(--color-chrome);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
- 
+
 .stat-tile .stat-value {
   font-family: var(--font-data);
   font-size: 1.4rem;
   color: var(--color-text);
 }
- 
+
 .series-list {
   list-style: none;
   margin: 0;
@@ -277,7 +280,7 @@ input:focus {
   flex-direction: column;
   gap: 0.75rem;
 }
- 
+
 .series-list li {
   background: var(--color-void);
   border-left: 3px solid var(--color-neon-cyan);
@@ -285,24 +288,29 @@ input:focus {
   border-radius: 2px;
   overflow: hidden;
 }
- 
+
+.series-list li.exercise-done {
+  border-left-color: var(--color-neon-violet);
+  opacity: 0.75;
+}
+
 .series-entry-name {
   font-family: var(--font-body);
   font-weight: 600;
   color: var(--color-text);
 }
- 
+
 .series-entry-data {
   font-family: var(--font-data);
   color: var(--color-neon-cyan);
 }
- 
+
 .series-entry-date {
   font-family: var(--font-data);
   color: var(--color-chrome);
   font-size: 0.8rem;
 }
- 
+
 .series-actions {
   display: flex;
   flex-wrap: wrap;
@@ -310,19 +318,19 @@ input:focus {
   margin-top: 0.6rem;
   width: 100%;
 }
- 
+
 .series-actions button {
   flex: 1 1 0;
   min-width: 0;
   box-sizing: border-box;
 }
- 
+
 .series-edit-form {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
 }
- 
+
 .profile-name {
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -337,18 +345,18 @@ input:focus {
   background-clip: text;
   color: transparent;
 }
- 
+
 .profile-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
   margin: 1rem 0;
 }
- 
+
 /* ==========================================================================
    3. MODALES TERMINAL — overlay, formulaires phosphore vert (US12.4)
    ========================================================================== */
- 
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -359,7 +367,7 @@ input:focus {
   z-index: 100;
   padding: 1rem;
 }
- 
+
 .terminal-modal {
   background: var(--color-terminal-bg);
   border: 2px solid var(--color-terminal-green);
@@ -373,7 +381,7 @@ input:focus {
   color: var(--color-terminal-green);
   position: relative;
 }
- 
+
 .terminal-modal::before {
   content: "";
   position: absolute;
@@ -387,7 +395,7 @@ input:focus {
     transparent 3px
   );
 }
- 
+
 .terminal-modal h2 {
   font-family: var(--font-terminal);
   font-size: 1.5rem;
@@ -395,18 +403,18 @@ input:focus {
   text-transform: uppercase;
   margin-top: 0;
 }
- 
+
 .terminal-modal label {
   color: var(--color-terminal-green);
   text-transform: uppercase;
   font-size: 1.1rem;
   margin: 0.9rem 0 0.3rem;
 }
- 
+
 .terminal-modal label::before {
   content: "> ";
 }
- 
+
 .terminal-modal input:not([type="radio"]),
 .terminal-modal select {
   background: transparent;
@@ -416,20 +424,20 @@ input:focus {
   font-size: 1.15rem;
   caret-color: var(--color-terminal-green);
 }
- 
+
 .terminal-modal input:focus,
 .terminal-modal select:focus {
   outline: none;
   border-color: var(--color-terminal-green);
   box-shadow: 0 0 6px rgba(51, 255, 102, 0.5);
 }
- 
+
 .terminal-modal input[type="radio"] {
   width: 20px;
   height: 20px;
   accent-color: var(--color-terminal-green);
 }
- 
+
 .terminal-modal button {
   background: transparent;
   border: 1px solid var(--color-terminal-green);
@@ -439,19 +447,19 @@ input:focus {
   margin-top: 1rem;
   margin-right: 0.5rem;
 }
- 
+
 .terminal-modal button:hover {
   background: rgba(51, 255, 102, 0.15);
   box-shadow: 0 0 10px rgba(51, 255, 102, 0.6);
   border-color: var(--color-terminal-green);
 }
- 
+
 .terminal-modal fieldset {
   border: 1px solid var(--color-terminal-green-dim);
   margin: 0.9rem 0;
   padding: 0.9rem;
 }
- 
+
 .terminal-modal fieldset label {
   display: flex;
   align-items: center;
@@ -460,29 +468,29 @@ input:focus {
   font-size: 1rem;
   margin: 0;
 }
- 
+
 .terminal-modal fieldset label::before {
   content: "";
 }
- 
+
 .terminal-modal legend {
   text-transform: uppercase;
   padding: 0 0.5rem;
 }
- 
+
 .modal-type-toggle {
   display: flex;
   gap: 0.6rem;
   margin-bottom: 1.25rem;
 }
- 
+
 .exercise-filter-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.9rem;
 }
- 
+
 .exercise-filter-buttons button {
   min-height: 36px;
   padding: 0.3rem 0.7rem;
@@ -491,13 +499,13 @@ input:focus {
   border: 1px solid var(--color-terminal-green-dim);
   color: var(--color-terminal-green-dim);
 }
- 
+
 .exercise-filter-buttons button[aria-pressed="true"] {
   background: rgba(51, 255, 102, 0.15);
   border-color: var(--color-terminal-green);
   color: var(--color-terminal-green);
 }
- 
+
 .modal-close {
   position: absolute;
   top: 0.75rem;
@@ -513,28 +521,28 @@ input:focus {
   line-height: 1;
   border-radius: 2px;
 }
- 
+
 .terminal-modal .series-list li {
   background: transparent;
   border-left-color: var(--color-terminal-green);
 }
- 
+
 .terminal-modal .series-entry-name,
 .terminal-modal .series-entry-data {
   font-family: var(--font-terminal);
   font-size: 1.15rem;
   color: var(--color-terminal-green);
 }
- 
+
 .terminal-modal .form-error {
   color: var(--color-magenta);
   font-size: 1.1rem;
 }
- 
+
 /* ==========================================================================
    3bis. MODALE HUD — succès/profil, même famille visuelle que le dashboard
    ========================================================================== */
- 
+
 .hud-modal {
   background: var(--color-deep);
   border: 1px solid var(--color-neon-cyan);
@@ -548,20 +556,20 @@ input:focus {
   color: var(--color-text);
   position: relative;
 }
- 
+
 .hud-modal h2,
 .hud-modal h3 {
   font-family: var(--font-display);
   color: var(--color-neon-cyan);
 }
- 
+
 .achievement-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   gap: 0.9rem;
   margin-top: 1rem;
 }
- 
+
 .achievement-card {
   display: flex;
   flex-direction: column;
@@ -577,16 +585,16 @@ input:focus {
   color: var(--color-text);
   transition: box-shadow 150ms ease;
 }
- 
+
 .achievement-card.achievement-unlocked {
   border-color: var(--color-neon-cyan);
   box-shadow: 0 0 8px rgba(39, 176, 255, 0.3);
 }
- 
+
 .achievement-card.achievement-locked {
   opacity: 0.6;
 }
- 
+
 .achievement-placeholder {
   width: 48px;
   height: 48px;
@@ -599,21 +607,21 @@ input:focus {
   font-size: 1.2rem;
   color: var(--color-chrome);
 }
- 
+
 .achievement-placeholder-large {
   width: 120px;
   height: 120px;
   font-size: 2rem;
   margin: 0 auto 0.9rem;
 }
- 
+
 .achievement-image {
   width: 48px;
   height: 48px;
   border-radius: 4px;
   object-fit: cover;
 }
- 
+
 .achievement-image-large {
   width: 120px;
   height: 120px;
@@ -622,7 +630,7 @@ input:focus {
   margin: 0 auto 0.9rem;
   display: block;
 }
- 
+
 .achievement-detail-overlay {
   position: fixed;
   inset: 0;
@@ -633,7 +641,7 @@ input:focus {
   z-index: 200;
   padding: 1rem;
 }
- 
+
 .achievement-detail-card {
   background: var(--color-deep);
   border: 1px solid var(--color-neon-cyan);
@@ -643,11 +651,11 @@ input:focus {
   max-width: 320px;
   text-align: center;
 }
- 
+
 /* ==========================================================================
    4. ANIMATIONS — pulsation séance, transition d'écran modale, sprite, glow panels
    ========================================================================== */
- 
+
 @keyframes pulse {
   0%,
   100% {
@@ -657,7 +665,7 @@ input:focus {
     opacity: 0.4;
   }
 }
- 
+
 @keyframes panel-glow {
   0%,
   100% {
@@ -667,7 +675,7 @@ input:focus {
     box-shadow: 0 0 10px rgba(39, 176, 255, 0.25);
   }
 }
- 
+
 @keyframes lifter-toggle-a {
   0%,
   49% {
@@ -678,7 +686,7 @@ input:focus {
     opacity: 0;
   }
 }
- 
+
 @keyframes lifter-toggle-b {
   0%,
   49% {
@@ -689,7 +697,7 @@ input:focus {
     opacity: 1;
   }
 }
- 
+
 @keyframes screen-on {
   0% {
     opacity: 0;
@@ -707,7 +715,7 @@ input:focus {
     filter: brightness(1);
   }
 }
- 
+
 @keyframes screen-off {
   0% {
     opacity: 1;
@@ -723,7 +731,7 @@ input:focus {
     filter: brightness(3);
   }
 }
- 
+
 @keyframes overlay-fade {
   from {
     opacity: 0;
@@ -732,53 +740,52 @@ input:focus {
     opacity: 1;
   }
 }
- 
+
 .modal-opening {
   animation: screen-on 800ms ease-out;
   transform-origin: center;
 }
- 
+
 .modal-closing {
   animation: screen-off 800ms ease-in;
   transform-origin: center;
 }
- 
+
 .modal-overlay {
   animation: overlay-fade 800ms ease-out;
 }
- 
+
 /* ==========================================================================
    5. RESPONSIVE — ajustements écrans larges (tablette/desktop)
    ========================================================================== */
- 
+
 @media (min-width: 640px) {
   body {
     padding: 0 1.5rem;
   }
- 
+
   .app-header {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     padding: 1.75rem 2rem;
   }
- 
+
   .app-header h1 {
     font-size: 1.75rem;
   }
- 
+
   .session-indicator {
     width: auto;
     margin: 1.5rem 2rem 1rem;
   }
- 
+
   .panel {
     margin: 1.5rem 2rem;
     padding: 1.75rem;
   }
- 
+
   .stats-grid {
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   }
 }
- 
