@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { playSignal } from '../device/signal';
+import type { SignalName } from '../device/sounds';
 import { useWakeLock } from '../device/useWakeLock';
 import type { ProgramStrengthExercise } from '../models/program';
 import {
@@ -21,6 +22,18 @@ const PHASE_LABELS: Record<TimerPhase['kind'], string> = {
   rest: 'Repos',
 };
 
+const COUNTDOWN_SECONDS = 3;
+
+function getPhaseSignal(
+  kind: TimerPhase['kind'] | undefined,
+  setsCount: number
+): SignalName | null {
+  if (kind === 'prep') return null;
+  if (kind) return kind;
+  // Fin d'un repos lancé seul : c'est le moment de reprendre l'effort
+  return setsCount > 0 ? 'finished' : 'work';
+}
+
 export function ExerciseTimer({ exercise, onLog, onClose }: ExerciseTimerProps) {
   const [phases] = useState(() => buildTimerPhases(exercise));
   const [now, setNow] = useState(() => Date.now());
@@ -40,17 +53,29 @@ export function ExerciseTimer({ exercise, onLog, onClose }: ExerciseTimerProps) 
   useEffect(() => {
     if (isPaused || isFinished) return;
 
-    const interval = setInterval(() => setNow(Date.now()), 200);
+    const interval = setInterval(() => setNow(Date.now()), 100);
     return () => clearInterval(interval);
   }, [isPaused, isFinished]);
 
-  const signaledIndex = useRef(phaseIndex);
-  useEffect(() => {
-    if (signaledIndex.current === phaseIndex) return;
+  const remainingSeconds = position?.remainingSeconds ?? 0;
+  const phaseSeconds = position?.phase.seconds ?? 0;
+  const phaseSignal = getPhaseSignal(position?.phase.kind, setsCount);
 
-    signaledIndex.current = phaseIndex;
-    playSignal(isFinished);
-  }, [phaseIndex, isFinished]);
+  const lastTick = useRef({ phaseIndex, remainingSeconds });
+  useEffect(() => {
+    const previous = lastTick.current;
+    lastTick.current = { phaseIndex, remainingSeconds };
+
+    if (previous.phaseIndex !== phaseIndex) {
+      if (phaseSignal) playSignal(phaseSignal);
+    } else if (
+      previous.remainingSeconds !== remainingSeconds &&
+      remainingSeconds <= COUNTDOWN_SECONDS &&
+      remainingSeconds < phaseSeconds
+    ) {
+      playSignal('countdown');
+    }
+  }, [phaseIndex, phaseSignal, remainingSeconds, phaseSeconds]);
 
   function togglePause() {
     const current = Date.now();
