@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ModalProps {
   onClose: () => void;
@@ -24,7 +25,8 @@ export function Modal({ onClose, children, variant = 'terminal' }: ModalProps) {
 
   const variantClass = variant === 'hud' ? 'hud-modal' : 'terminal-modal';
 
-  return (
+  // Rendue hors de la page : reste visible même si la page qui l'ouvre est masquée
+  return createPortal(
     <div className="modal-overlay" onClick={requestClose}>
       <div
         className={`modal-content ${variantClass} ${isClosing ? 'modal-closing' : 'modal-opening'}`}
@@ -35,6 +37,7 @@ export function Modal({ onClose, children, variant = 'terminal' }: ModalProps) {
         </button>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -37,6 +37,7 @@ function addBackProgram() {
 describe('Lancement d’un programme', () => {
   beforeEach(() => {
     localStorage.clear();
+    window.location.hash = '';
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   });
 
@@ -182,5 +183,48 @@ describe('Lancement d’un programme', () => {
 
     expect(screen.getByText(/séance en cours depuis/i)).toBeInTheDocument();
     expect(getAllSessions()[0].programId).toBeUndefined();
+  });
+});
+
+describe('Navigation', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    window.location.hash = '';
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('ouvre la page Séance, puis affiche les autres à la demande', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByText('Démarrer une séance')).toBeVisible();
+    expect(screen.queryByText('Statistiques globales')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: 'Profil' }));
+
+    expect(await screen.findByText('Statistiques globales')).toBeVisible();
+    expect(screen.getByText('Démarrer une séance')).not.toBeVisible();
+    expect(screen.getByRole('link', { name: 'Profil' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('garde le chrono visible et utilisable depuis l’historique', async () => {
+    const user = userEvent.setup();
+    addBackProgram();
+    render(<App />);
+
+    await user.click(screen.getByText('Lancer'));
+    await user.click(screen.getByText('Chrono'));
+    await user.click(screen.getByRole('link', { name: 'Historique' }));
+    await screen.findByText('Filtrer par date');
+
+    expect(screen.getByRole('timer')).toBeVisible();
+    for (let phase = 0; phase < 4; phase++) await user.click(screen.getByText('Passer'));
+    await user.click(screen.getByText('Saisir ma performance'));
+
+    expect(screen.getByLabelText(/durée d'une série/i)).toBeVisible();
   });
 });

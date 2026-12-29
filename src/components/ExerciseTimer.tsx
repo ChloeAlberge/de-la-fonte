@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { playSignal } from '../device/signal';
 import type { SignalName } from '../device/sounds';
 import { useWakeLock } from '../device/useWakeLock';
@@ -97,7 +98,8 @@ export function ExerciseTimer({ exercise, onLog, onClose }: ExerciseTimerProps) 
     setNow(current);
   }
 
-  return (
+  // Rendu hors de la page : reste visible en consultant l'historique ou le profil
+  return createPortal(
     <div className={`timer-dock timer-${position?.phase.kind ?? 'finished'}`}>
       <div className="timer-exercise">
         {exercise.exerciseName}
@@ -128,6 +130,7 @@ export function ExerciseTimer({ exercise, onLog, onClose }: ExerciseTimerProps) 
           </div>
         </>
       )}
-    </div>
+    </div>,
+    document.body
   );
 }

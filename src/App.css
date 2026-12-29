@@ -15,6 +15,8 @@
   --color-terminal-green: #33ff66;
   --color-terminal-green-dim: #1a8033;
 
+  --nav-height: calc(3.75rem + env(safe-area-inset-bottom));
+
   --font-display: "Orbitron", sans-serif;
   --font-body: "Chakra Petch", sans-serif;
   --font-data: "Share Tech Mono", monospace;
@@ -27,7 +29,7 @@
 
 body {
   margin: 0;
-  padding: 0 0.75rem;
+  padding: 0 0.75rem var(--nav-height);
   background-color: var(--color-void);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -353,14 +355,59 @@ input:focus {
   margin: 1rem 0;
 }
 
+/* Navigation : fixée en bas de l'écran, à portée de pouce */
+.nav-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  display: flex;
+  height: var(--nav-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--color-deep);
+  border-top: 1px solid var(--color-chrome);
+}
+
+.nav-bar a {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-top: 3px solid transparent;
+  color: var(--color-chrome);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-bar a[aria-current="page"] {
+  border-top-color: var(--color-neon-cyan);
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 8px rgba(39, 176, 255, 0.6);
+}
+
+.nav-bar a:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: -4px;
+}
+
+.nav-session-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-magenta);
+  box-shadow: 0 0 8px var(--color-magenta);
+}
+
 /* Chrono : fixé en bas de l'écran, sous les modales */
 .timer-dock {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--nav-height);
   z-index: 90;
-  padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
+  padding: 0.9rem 1rem;
   background: var(--color-deep);
   border-top: 3px solid var(--timer-color);
   box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.7);
@@ -397,7 +444,7 @@ input:focus {
 
 /* Évite que le chrono masque le bas de la page */
 body:has(.timer-dock) {
-  padding-bottom: 16rem;
+  padding-bottom: calc(var(--nav-height) + 16rem);
 }
 
 /* ==========================================================================
@@ -831,7 +878,7 @@ body:has(.timer-dock) {
 
 @media (min-width: 640px) {
   body {
-    padding: 0 1.5rem;
+    padding: 0 1.5rem var(--nav-height);
   }
 
   .app-header {

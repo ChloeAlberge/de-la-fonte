@@ -66,6 +66,10 @@
 - **US16** ✅ : En tant qu'utilisateur, je veux ajouter du cardio à mes programmes, y compris un circuit (ex : 21-15-9-5) avec la liste de ses exercices, afin que ma séance complète se lance d'un seul bouton.
 - **US17** ✅ : En tant qu'utilisateur, je veux un son différent pour l'effort, le repos et la fin des séries, avec un décompte 3, 2, 1, afin de suivre ma séance sans regarder l'écran.
 
+### Epic : Navigation
+
+- **US18** ✅ : En tant qu'utilisateur, je veux des pages séparées pour la séance, l'historique et le profil afin de ne plus scroller pour trouver ce que je cherche.
+
 ## Backlog V2 (hors périmètre proche)
 
 - Détection automatique de record personnel (PR)
