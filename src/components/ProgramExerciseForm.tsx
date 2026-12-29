@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import type { BodyPart } from '../models/exercise';
-import type { ProgramExercise } from '../models/program';
+import type { ProgramStrengthExercise } from '../models/program';
 import type { EquipmentType } from '../models/series';
 import { ExerciseSelect } from './ExerciseSelect';
  
 interface ProgramExerciseFormProps {
-  exercise: ProgramExercise | null;
-  onSave: (exercise: ProgramExercise) => void;
+  exercise: ProgramStrengthExercise | null;
+  onSave: (exercise: ProgramStrengthExercise) => void;
   onCancel: () => void;
 }
  
@@ -49,6 +49,7 @@ export function ProgramExerciseForm({ exercise, onSave, onCancel }: ProgramExerc
     }
  
     onSave({
+      kind: 'strength',
       exerciseName: exerciseName.trim(),
       bodyPart,
       equipmentType,

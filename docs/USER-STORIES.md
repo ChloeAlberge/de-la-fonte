@@ -63,6 +63,7 @@
   - **US15.3** ✅ : Lancement et déroulé d'un programme (formulaire prérempli avec la dernière performance, durée des séries)
   - **US15.4** ✅ : Chrono effort / repos
   - **US15.5** : Historique par programme
+- **US16** ✅ : En tant qu'utilisateur, je veux ajouter du cardio à mes programmes, y compris un circuit (ex : 21-15-9-5) avec la liste de ses exercices, afin que ma séance complète se lance d'un seul bouton.
 
 ## Backlog V2 (hors périmètre proche)
 

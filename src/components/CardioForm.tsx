@@ -1,27 +1,44 @@
 import { useState, type FormEvent } from 'react';
-import type { NewSeries } from '../models/series';
-import { addSeries } from '../storage/seriesStorage';
+import { CIRCUIT_NAME, createCircuitDraft, parseCircuitDraft } from '../models/circuit';
+import type { CardioSeries, NewSeries } from '../models/series';
+import { findLastCircuit } from '../stats/seriesStats';
+import { addSeries, getAllSeries } from '../storage/seriesStorage';
 import { getActiveSession } from '../storage/sessionStorage';
 import { CardioExerciseSelect } from './CardioExerciseSelect';
+import { CircuitFields } from './CircuitFields';
 
 interface CardioFormProps {
+  initialValues?: Pick<CardioSeries, 'exerciseName' | 'distanceKm' | 'durationMin' | 'circuit'>;
   onSeriesAdded: () => void;
 }
 
-export function CardioForm({ onSeriesAdded }: CardioFormProps) {
-  const [exerciseName, setExerciseName] = useState('');
-  const [distanceKm, setDistanceKm] = useState('');
-  const [durationMin, setDurationMin] = useState('');
+export function CardioForm({ initialValues, onSeriesAdded }: CardioFormProps) {
+  const [exerciseName, setExerciseName] = useState(initialValues?.exerciseName ?? '');
+  const [distanceKm, setDistanceKm] = useState(String(initialValues?.distanceKm ?? ''));
+  const [durationMin, setDurationMin] = useState(String(initialValues?.durationMin ?? ''));
+  const [circuitDraft, setCircuitDraft] = useState(() =>
+    createCircuitDraft(initialValues?.circuit ?? findLastCircuit(getAllSeries()))
+  );
+  const [error, setError] = useState<string | null>(null);
+
+  const isCircuit = exerciseName === CIRCUIT_NAME;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const circuit = isCircuit ? parseCircuitDraft(circuitDraft) : null;
+    if (isCircuit && circuit === null) {
+      setError('Indique les répétitions et au moins un exercice.');
+      return;
+    }
 
     const newSeries: NewSeries = {
       kind: 'cardio',
       exerciseName,
       bodyPart: 'full_body',
-      distanceKm: distanceKm === '' ? null : Number(distanceKm),
-      durationMin: Number(durationMin),
+      distanceKm: isCircuit || distanceKm === '' ? null : Number(distanceKm),
+      durationMin: durationMin === '' ? null : Number(durationMin),
+      ...(circuit && { circuit }),
       performedAt: new Date().toISOString(),
       sessionId: getActiveSession()?.id ?? null,
     };
@@ -31,6 +48,7 @@ export function CardioForm({ onSeriesAdded }: CardioFormProps) {
     setExerciseName('');
     setDistanceKm('');
     setDurationMin('');
+    setError(null);
 
     onSeriesAdded();
   }
@@ -42,24 +60,36 @@ export function CardioForm({ onSeriesAdded }: CardioFormProps) {
         onExerciseNameChange={setExerciseName}
       />
 
+      {isCircuit ? (
+        <CircuitFields draft={circuitDraft} onChange={setCircuitDraft} />
+      ) : (
+        <label>
+          Distance en km (optionnel)
+          <input
+            type="number"
+            step="any"
+            value={distanceKm}
+            onChange={(e) => setDistanceKm(e.target.value)}
+          />
+        </label>
+      )}
+
       <label>
-        Distance (km) — optionnel
+        Durée en minutes {isCircuit && '(optionnel)'}
         <input
           type="number"
-          value={distanceKm}
-          onChange={(e) => setDistanceKm(e.target.value)}
+          step="any"
+          value={durationMin}
+          onChange={(e) => setDurationMin(e.target.value)}
+          required={!isCircuit}
         />
       </label>
 
-      <label>
-        Durée (minutes)
-        <input
-          type="number"
-          value={durationMin}
-          onChange={(e) => setDurationMin(e.target.value)}
-          required
-        />
-      </label>
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <button type="submit">Enregistrer</button>
     </form>

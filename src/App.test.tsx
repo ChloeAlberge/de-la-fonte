@@ -113,6 +113,67 @@ describe('Lancement d’un programme', () => {
     expect(getAllSeries()[0].sessionId).toBe(sessions[0].id);
   });
 
+  it('enregistre un circuit et rappelle le temps à battre au lancement suivant', async () => {
+    const user = userEvent.setup();
+    addProgram({
+      name: 'Mardi',
+      exercises: [
+        {
+          kind: 'cardio',
+          exerciseName: 'Circuit',
+          durationMin: null,
+          distanceKm: null,
+          circuit: { reps: [21, 15, 9, 5], exercises: ['Sit up', 'Russian Twist'] },
+        },
+      ],
+    });
+    render(<App />);
+
+    await user.click(screen.getByText('Lancer'));
+    await user.click(screen.getByText('Saisir'));
+    await user.type(screen.getByLabelText(/durée en minutes/i), '12.5');
+    await user.click(screen.getByText('Enregistrer'));
+
+    expect(screen.getByText('1 / 1 exercices faits')).toBeInTheDocument();
+    expect(getAllSeries()[0]).toMatchObject({
+      kind: 'cardio',
+      durationMin: 12.5,
+      circuit: { reps: [21, 15, 9, 5], exercises: ['Sit up', 'Russian Twist'] },
+      sessionId: getAllSessions()[0].id,
+    });
+
+    await user.click(screen.getByText('Terminer la séance'));
+    await user.click(screen.getByText('Lancer'));
+    expect(
+      screen.getByText('Dernière fois : 21-15-9-5, 12.5 min, Sit up, Russian Twist')
+    ).toBeInTheDocument();
+  });
+
+  it('reprend le dernier circuit dans une saisie libre, durée facultative', async () => {
+    const user = userEvent.setup();
+    addSeries({
+      kind: 'cardio',
+      exerciseName: 'Circuit',
+      bodyPart: 'full_body',
+      distanceKm: null,
+      durationMin: 12,
+      circuit: { reps: [10, 8], exercises: ['Burpees'] },
+      performedAt: '2026-12-01T10:00:00.000Z',
+      sessionId: null,
+    });
+    render(<App />);
+
+    await user.click(screen.getByText('+ Ajouter un exercice'));
+    await user.click(screen.getByText('Cardio'));
+    await user.selectOptions(screen.getByLabelText('Exercice'), 'Circuit');
+    await user.click(screen.getByText('Enregistrer'));
+
+    expect(getAllSeries()[1]).toMatchObject({
+      durationMin: null,
+      circuit: { reps: [10, 8], exercises: ['Burpees'] },
+    });
+  });
+
   it('démarre toujours une séance libre sans programme', async () => {
     const user = userEvent.setup();
     render(<App />);

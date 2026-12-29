@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import type { ProgramExercise } from './program';
+import type { ProgramStrengthExercise } from './program';
 import { buildTimerPhases, formatCountdown, getTimerPosition } from './timer';
 
-const plank: ProgramExercise = {
+const plank: ProgramStrengthExercise = {
   exerciseName: 'Plank',
   bodyPart: 'haut_du_corps',
   equipmentType: 'poids_du_corps',

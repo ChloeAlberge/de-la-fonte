@@ -12,7 +12,9 @@ export function CardioExerciseSelect({
   exerciseName,
   onExerciseNameChange,
 }: CardioExerciseSelectProps) {
-  const [isCustom, setIsCustom] = useState(false);
+  const [isCustom, setIsCustom] = useState(
+    () => exerciseName !== '' && !CARDIO_EXERCISES.includes(exerciseName)
+  );
 
   function handleSelectChange(value: string) {
     if (value === CUSTOM_OPTION) {
@@ -32,6 +34,7 @@ export function CardioExerciseSelect({
         <select
           value={isCustom ? CUSTOM_OPTION : exerciseName}
           onChange={(e) => handleSelectChange(e.target.value)}
+          required
         >
           <option value="">Choisir un exercice</option>
           {CARDIO_EXERCISES.map((name) => (

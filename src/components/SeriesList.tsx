@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { formatDuration } from '../models/duration';
-import type { Series, EquipmentType } from '../models/series';
+import { createCircuitDraft, parseCircuitDraft } from '../models/circuit';
+import { describeCardio, type Series, type EquipmentType } from '../models/series';
 import { updateSeries, deleteSeries } from '../storage/seriesStorage';
+import { CircuitFields } from './CircuitFields';
 
 interface SeriesListProps {
   series: Series[];
@@ -76,10 +78,7 @@ function SeriesListItem({ entry, onChanged }: { entry: Series; onChanged: () => 
             {entry.durationSec ? ` × ${formatDuration(entry.durationSec)}` : ''} × {entry.setsCount} série(s)
           </>
         ) : (
-          <>
-            {entry.durationMin} min
-            {entry.distanceKm !== null && `, ${entry.distanceKm}km`}
-          </>
+          describeCardio(entry)
         )}
       </div>
       <div className="series-entry-date">{date}</div>
@@ -123,8 +122,10 @@ function SeriesEditForm({
     entry.kind === 'cardio' && entry.distanceKm !== null ? String(entry.distanceKm) : ''
   );
   const [durationMin, setDurationMin] = useState(
-    entry.kind === 'cardio' ? String(entry.durationMin) : ''
+    entry.kind === 'cardio' ? String(entry.durationMin ?? '') : ''
   );
+  const circuit = entry.kind === 'cardio' ? entry.circuit : undefined;
+  const [circuitDraft, setCircuitDraft] = useState(() => createCircuitDraft(circuit));
 
   function handleSave() {
     if (entry.kind === 'strength') {
@@ -140,7 +141,8 @@ function SeriesEditForm({
       updateSeries(entry.id, {
         exerciseName,
         distanceKm: distanceKm === '' ? null : Number(distanceKm),
-        durationMin: Number(durationMin),
+        durationMin: durationMin === '' ? null : Number(durationMin),
+        ...(circuit && { circuit: parseCircuitDraft(circuitDraft) ?? circuit }),
       });
     }
 
@@ -165,7 +167,11 @@ function SeriesEditForm({
         </>
       ) : (
         <>
-          <input type="number" value={distanceKm} onChange={(e) => setDistanceKm(e.target.value)} placeholder="distance (km)" />
+          {circuit ? (
+            <CircuitFields draft={circuitDraft} onChange={setCircuitDraft} />
+          ) : (
+            <input type="number" value={distanceKm} onChange={(e) => setDistanceKm(e.target.value)} placeholder="distance (km)" />
+          )}
           <input type="number" value={durationMin} onChange={(e) => setDurationMin(e.target.value)} placeholder="durée (min)" />
         </>
       )}

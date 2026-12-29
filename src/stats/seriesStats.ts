@@ -1,4 +1,6 @@
-import type { EquipmentType, Series, StrengthSeries } from "../models/series";
+import { isSameCircuit, type Circuit } from "../models/circuit";
+import type { ProgramExercise } from "../models/program";
+import type { CardioSeries, Series } from "../models/series";
 
 export function getUniqueExerciseNames(series: Series[]): string[] {
   const names = series.map((s) => s.exerciseName);
@@ -177,21 +179,33 @@ export function filterBySession(
   return series.filter((s) => s.sessionId === sessionId);
 }
 
-// Le type d'équipement compte : un poids sur machine ne vaut pas un poids libre.
+function findLatest<T extends Series>(series: T[]): T | null {
+  return series.reduce<T | null>(
+    (last, s) => (last === null || s.performedAt >= last.performedAt ? s : last),
+    null,
+  );
+}
+
+// À exercice égal, on ne compare que ce qui est comparable :
+// même type d'équipement en musculation, même circuit en cardio.
 export function findLastPerformance(
   series: Series[],
-  exerciseName: string,
-  equipmentType: EquipmentType,
-): StrengthSeries | null {
-  return series
-    .filter(
-      (s): s is StrengthSeries =>
-        s.kind === "strength" &&
-        s.exerciseName === exerciseName &&
-        s.equipmentType === equipmentType,
-    )
-    .reduce<StrengthSeries | null>(
-      (last, s) => (last === null || s.performedAt >= last.performedAt ? s : last),
-      null,
-    );
+  exercise: ProgramExercise,
+): Series | null {
+  return findLatest(
+    series.filter((s) => {
+      if (s.exerciseName !== exercise.exerciseName) return false;
+      if (exercise.kind === "cardio") {
+        return s.kind === "cardio" && isSameCircuit(s.circuit, exercise.circuit);
+      }
+      return s.kind === "strength" && s.equipmentType === exercise.equipmentType;
+    }),
+  );
+}
+
+export function findLastCircuit(series: Series[]): Circuit | null {
+  const circuits = series.filter(
+    (s): s is CardioSeries => s.kind === "cardio" && s.circuit !== undefined,
+  );
+  return findLatest(circuits)?.circuit ?? null;
 }
