@@ -55,11 +55,20 @@
 - **US14** ✅ : En tant qu'utilisatrice, je veux choisir mon exercice dans un catalogue filtrable par partie du corps (avec une option "Autre" personnalisée) afin d'enrichir mes statistiques sans perdre la liberté de saisie.
   - Conception détaillée : journal, point 33
 
+### Epic : Programmes de séance
+
+- **US15 (epic)** : En tant qu'utilisatrice, je veux créer des programmes de séance et les lancer autant de fois que je veux afin de gagner du temps à la salle et de garder l'historique de mes performances.
+  - **US15.1** ✅ : Modèle et stockage des programmes (répétitions, temps d'effort et repos facultatifs)
+  - **US15.2** : Création et modification d'un programme dans l'app
+  - **US15.3** : Démarrage d'une séance avec ou sans programme
+  - **US15.4** : Déroulé de la séance (formulaire prérempli avec la dernière performance, durée des séries)
+  - **US15.5** : Chrono effort / repos
+  - **US15.6** : Historique par programme
+
 ## Backlog V2 (hors périmètre proche)
 
 - Détection automatique de record personnel (PR)
 - Objectifs par exercice (ex : atteindre un poids cible)
-- Notion de "programme" / séance type regroupant plusieurs exercices
 - Export CSV/JSON de l'historique
 - Synchronisation multi-appareils (nécessite un backend et une authentification)
 - Notifications/rappels, widget écran d'accueil
