@@ -22,7 +22,7 @@
 
 ### Epic : Identité visuelle
 
-- **US12 (epic)** ✅ : En tant qu'utilisatrice, je veux une interface visuelle cohérente et lisible (HUD néon cyberpunk pour le tableau de bord, terminal phosphore vert pour la saisie) afin que l'appli soit réellement utilisable au quotidien, pas seulement fonctionnelle.
+- **US12 (epic)** ✅ : En tant qu'utilisateur, je veux une interface visuelle cohérente et lisible (HUD néon cyberpunk pour le tableau de bord, terminal phosphore vert pour la saisie) afin que l'appli soit réellement utilisable au quotidien, pas seulement fonctionnelle.
   - **US12.1** ✅ : Design tokens (polices Orbitron/Chakra Petch/Share Tech Mono/VT323, palette néon, styles globaux)
   - **US12.2** ✅ : Dashboard HUD (header, indicateur de séance, tuiles de stats, historique), version mobile-first
   - **US12.3** ✅ : Style néon du graphique de progression (recharts)
@@ -42,7 +42,7 @@
 
 ### Epic : Gamification, succès à débloquer
 
-- **US13 (epic)** ✅ : En tant qu'utilisatrice, je veux un profil (nom d'affichage, stats, succès débloqués visibles) afin de personnaliser mon expérience et visualiser ma progression de façon incarnée.
+- **US13 (epic)** ✅ : En tant qu'utilisateur, je veux un profil (nom d'affichage, stats, succès débloqués visibles) afin de personnaliser mon expérience et visualiser ma progression de façon incarnée.
   - **US13.1** ✅ : Modèle Achievement et catalogue des 27 succès (5 personnages : coach, vétéran, haut du corps, bas du corps, mystère)
   - **US13.2** ✅ : Moteur de calcul des succès (dérivé, non stocké, testé — 10 types de déclencheurs)
   - **US13.3** ✅ : Profil minimal (nom d'affichage)
@@ -52,14 +52,14 @@
 
 ### Epic : Catalogue d'exercices
 
-- **US14** ✅ : En tant qu'utilisatrice, je veux choisir mon exercice dans un catalogue filtrable par partie du corps (avec une option "Autre" personnalisée) afin d'enrichir mes statistiques sans perdre la liberté de saisie.
+- **US14** ✅ : En tant qu'utilisateur, je veux choisir mon exercice dans un catalogue filtrable par partie du corps (avec une option "Autre" personnalisée) afin d'enrichir mes statistiques sans perdre la liberté de saisie.
   - Conception détaillée : journal, point 33
 
 ### Epic : Programmes de séance
 
-- **US15 (epic)** : En tant qu'utilisatrice, je veux créer des programmes de séance et les lancer autant de fois que je veux afin de gagner du temps à la salle et de garder l'historique de mes performances.
+- **US15 (epic)** : En tant qu'utilisateur, je veux créer des programmes de séance et les lancer autant de fois que je veux afin de gagner du temps à la salle et de garder l'historique de mes performances.
   - **US15.1** ✅ : Modèle et stockage des programmes (répétitions, temps d'effort et repos facultatifs)
-  - **US15.2** : Création et modification d'un programme dans l'app
+  - **US15.2** ✅ : Création et modification d'un programme dans l'app
   - **US15.3** : Démarrage d'une séance avec ou sans programme
   - **US15.4** : Déroulé de la séance (formulaire prérempli avec la dernière performance, durée des séries)
   - **US15.5** : Chrono effort / repos

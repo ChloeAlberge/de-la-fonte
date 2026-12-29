@@ -16,28 +16,29 @@ import { FrequencyView } from "./components/FrequencyView";
 import { StatsSummary } from "./components/StatsSummary";
 import { ProgressChart } from "./components/ProgressChart";
 import { ProfileSection } from "./components/ProfileSection";
+import { ProgramSection } from "./components/ProgramSection";
 import "./App.css";
-
+ 
 function App() {
   const [allSeries, setAllSeries] = useState(() => getAllSeries());
   const [entryType, setEntryType] = useState<"strength" | "cardio">("strength");
   const [selectedExercise, setSelectedExercise] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
+ 
   function refreshSeries() {
     setAllSeries(getAllSeries());
   }
-
+ 
   function handleSeriesAdded() {
     refreshSeries();
     setIsModalOpen(false);
   }
-
+ 
   const exerciseNames = getUniqueExerciseNames(allSeries);
-
+ 
   const hasActiveFilter = selectedExercise !== null || selectedDate !== null;
-
+ 
   let displayedSeries = allSeries;
   if (selectedExercise) {
     displayedSeries = filterByExercise(displayedSeries, selectedExercise);
@@ -45,7 +46,7 @@ function App() {
   if (selectedDate) {
     displayedSeries = filterByDate(displayedSeries, selectedDate);
   }
-
+ 
   return (
     <>
       <header className="app-header">
@@ -54,13 +55,13 @@ function App() {
         </h1>
       </header>
       <ActiveSessionBar onSessionChange={refreshSeries} />
-
+ 
       <div className="panel">
         <button onClick={() => setIsModalOpen(true)}>
           + Ajouter un exercice
         </button>
       </div>
-
+ 
       {isModalOpen && (
         <Modal onClose={() => setIsModalOpen(false)}>
           <h2>Nouvelle entrée</h2>
@@ -70,7 +71,7 @@ function App() {
             </button>
             <button onClick={() => setEntryType("cardio")}>Cardio</button>
           </div>
-
+ 
           {entryType === "strength" ? (
             <SeriesForm onSeriesAdded={handleSeriesAdded} />
           ) : (
@@ -78,16 +79,18 @@ function App() {
           )}
         </Modal>
       )}
-
+ 
+      <ProgramSection />
+ 
       <ProfileSection series={allSeries} />
-
+ 
       <div className="panel">
         <ExerciseFilter
           exerciseNames={exerciseNames}
           selected={selectedExercise}
           onChange={setSelectedExercise}
         />
-
+ 
         <label>
           Filtrer par date
           <input
@@ -98,7 +101,7 @@ function App() {
             }
           />
         </label>
-
+ 
         {(selectedExercise || selectedDate) && (
           <button
             onClick={() => {
@@ -110,9 +113,9 @@ function App() {
           </button>
         )}
       </div>
-
+ 
       <ProgressChart series={allSeries} exerciseName={selectedExercise} />
-
+ 
       {hasActiveFilter ? (
         <SeriesList series={displayedSeries} onSeriesChanged={refreshSeries} />
       ) : (
@@ -123,11 +126,12 @@ function App() {
           </p>
         </div>
       )}
-
+ 
       <FrequencyView series={allSeries} />
       <StatsSummary series={allSeries} />
     </>
   );
 }
-
+ 
 export default App;
+ 
