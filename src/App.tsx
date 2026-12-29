@@ -19,6 +19,7 @@ import {
 } from "./storage/sessionStorage";
 import { FrequencyView } from "./components/FrequencyView";
 import { StatsSummary } from "./components/StatsSummary";
+import { BackupSection } from "./components/BackupSection";
 import { ProfileSection } from "./components/ProfileSection";
 import { ProgramSection } from "./components/ProgramSection";
 import "./App.css";
@@ -30,9 +31,16 @@ function App() {
   const [activeSession, setActiveSession] = useState(() => getActiveSession());
   const [entryType, setEntryType] = useState<"strength" | "cardio">("strength");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [importCount, setImportCount] = useState(0);
 
   function refreshSeries() {
     setAllSeries(getAllSeries());
+  }
+
+  function handleImported() {
+    refreshSeries();
+    setPrograms(getAllPrograms());
+    setImportCount((count) => count + 1);
   }
 
   function handleSessionStart(program?: Program) {
@@ -123,7 +131,9 @@ function App() {
 
       {page === "profil" && (
         <main>
-          <ProfileSection series={allSeries} />
+          {/* La clé recharge le nom affiché après un import */}
+          <ProfileSection key={importCount} series={allSeries} />
+          <BackupSection onImported={handleImported} />
           <FrequencyView series={allSeries} />
           <StatsSummary series={allSeries} />
         </main>

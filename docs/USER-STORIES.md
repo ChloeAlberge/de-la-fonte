@@ -70,10 +70,14 @@
 
 - **US18** ✅ : En tant qu'utilisateur, je veux des pages séparées pour la séance, l'historique et le profil afin de ne plus scroller pour trouver ce que je cherche.
 
+### Epic : Données
+
+- **US19** ✅ : En tant qu'utilisateur, je veux exporter et importer mes données afin de ne pas perdre mon historique si je change de téléphone.
+
 ## Backlog V2 (hors périmètre proche)
 
 - Détection automatique de record personnel (PR)
 - Objectifs par exercice (ex : atteindre un poids cible)
-- Export CSV/JSON de l'historique
+- Export CSV de l'historique
 - Synchronisation multi-appareils (nécessite un backend et une authentification)
 - Notifications/rappels, widget écran d'accueil

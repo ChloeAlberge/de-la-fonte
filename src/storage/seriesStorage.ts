@@ -1,3 +1,4 @@
+import { findMissing } from "./findMissing";
 import type { Series, NewSeries } from "../models/series";
 
 const STORAGE_KEY = "de-la-fonte:series";
@@ -43,4 +44,13 @@ export function deleteSeries(id: string): void {
   const all = getAllSeries();
   const filtered = all.filter((s) => s.id !== id);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+}
+
+// Pour l'import d'une sauvegarde. Renvoie le nombre d'éléments ajoutés.
+export function addMissingSeries(items: Series[]): number {
+  const all = getAllSeries();
+  const missing = findMissing(all, items);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...all, ...missing]));
+
+  return missing.length;
 }
