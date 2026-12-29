@@ -333,6 +333,75 @@ input:focus {
   gap: 0.6rem;
 }
 
+.view-toggle {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.25rem 0.75rem 0;
+}
+
+.view-toggle button {
+  flex: 1 1 0;
+  background: transparent;
+  border: 1px solid var(--color-chrome);
+  border-radius: 4px;
+  color: var(--color-chrome);
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background: rgba(39, 176, 255, 0.15);
+  border-color: var(--color-neon-cyan);
+  color: var(--color-neon-cyan);
+}
+
+.history-filter {
+  margin-bottom: 1rem;
+}
+
+.history-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.25rem;
+  background: transparent;
+  border: 0;
+  color: var(--color-chrome);
+  text-align: left;
+}
+
+.history-toggle .series-entry-name,
+.history-toggle .series-entry-date {
+  display: block;
+}
+
+.history-details {
+  padding: 0.5rem 0.25rem 0.25rem;
+}
+
+.history-exercise {
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(154, 165, 184, 0.25);
+}
+
+.history-exercise-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.progress-better,
+.progress-same,
+.progress-lower {
+  flex-shrink: 0;
+  font-family: var(--font-data);
+  color: var(--color-chrome);
+}
+
+.progress-better {
+  color: var(--color-terminal-green);
+}
+
 .profile-name {
   font-family: var(--font-display);
   font-size: 1.2rem;

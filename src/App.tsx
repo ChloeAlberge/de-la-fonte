@@ -3,8 +3,7 @@ import { SeriesForm } from "./components/SeriesForm";
 import { CardioForm } from "./components/CardioForm";
 import { ActiveSessionBar } from "./components/ActiveSessionBar";
 import { ProgramSessionPanel } from "./components/ProgramSessionPanel";
-import { SeriesList } from "./components/SeriesList";
-import { ExerciseFilter } from "./components/ExerciseFilter";
+import { HistoryPage } from "./components/HistoryPage";
 import { Modal } from "./components/Modal";
 import { NavBar } from "./components/NavBar";
 import { PixelLifter } from "./components/PixelLifter";
@@ -15,16 +14,11 @@ import { getAllSeries } from "./storage/seriesStorage";
 import {
   endSession,
   getActiveSession,
+  getAllSessions,
   startSession,
 } from "./storage/sessionStorage";
-import {
-  getUniqueExerciseNames,
-  filterByExercise,
-  filterByDate,
-} from "./stats/seriesStats";
 import { FrequencyView } from "./components/FrequencyView";
 import { StatsSummary } from "./components/StatsSummary";
-import { ProgressChart } from "./components/ProgressChart";
 import { ProfileSection } from "./components/ProfileSection";
 import { ProgramSection } from "./components/ProgramSection";
 import "./App.css";
@@ -35,8 +29,6 @@ function App() {
   const [programs, setPrograms] = useState(() => getAllPrograms());
   const [activeSession, setActiveSession] = useState(() => getActiveSession());
   const [entryType, setEntryType] = useState<"strength" | "cardio">("strength");
-  const [selectedExercise, setSelectedExercise] = useState<string | null>(null);
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   function refreshSeries() {
@@ -60,18 +52,6 @@ function App() {
   function handleSeriesAdded() {
     refreshSeries();
     setIsModalOpen(false);
-  }
-
-  const exerciseNames = getUniqueExerciseNames(allSeries);
-
-  const hasActiveFilter = selectedExercise !== null || selectedDate !== null;
-
-  let displayedSeries = allSeries;
-  if (selectedExercise) {
-    displayedSeries = filterByExercise(displayedSeries, selectedExercise);
-  }
-  if (selectedDate) {
-    displayedSeries = filterByDate(displayedSeries, selectedDate);
   }
 
   return (
@@ -132,48 +112,12 @@ function App() {
 
       {page === "historique" && (
         <main>
-          <div className="panel">
-            <ExerciseFilter
-              exerciseNames={exerciseNames}
-              selected={selectedExercise}
-              onChange={setSelectedExercise}
-            />
-
-            <label>
-              Filtrer par date
-              <input
-                type="date"
-                value={selectedDate ?? ""}
-                onChange={(e) =>
-                  setSelectedDate(e.target.value === "" ? null : e.target.value)
-                }
-              />
-            </label>
-
-            {(selectedExercise || selectedDate) && (
-              <button
-                onClick={() => {
-                  setSelectedExercise(null);
-                  setSelectedDate(null);
-                }}
-              >
-                Réinitialiser les filtres
-              </button>
-            )}
-          </div>
-
-          <ProgressChart series={allSeries} exerciseName={selectedExercise} />
-
-          {hasActiveFilter ? (
-            <SeriesList series={displayedSeries} onSeriesChanged={refreshSeries} />
-          ) : (
-            <div className="panel">
-              <p>
-                Sélectionnez un filtre (exercice ou date) pour afficher
-                l'historique.
-              </p>
-            </div>
-          )}
+          <HistoryPage
+            series={allSeries}
+            sessions={getAllSessions()}
+            programs={programs}
+            onSeriesChanged={refreshSeries}
+          />
         </main>
       )}
 

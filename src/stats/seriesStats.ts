@@ -168,10 +168,6 @@ export function computeProgressionForExercise(
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function filterByDate(series: Series[], date: string): Series[] {
-  return series.filter((s) => s.performedAt.startsWith(date));
-}
-
 export function filterBySession(
   series: Series[],
   sessionId: string,

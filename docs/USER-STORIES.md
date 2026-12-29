@@ -57,12 +57,12 @@
 
 ### Epic : Programmes de séance
 
-- **US15 (epic)** : En tant qu'utilisateur, je veux créer des programmes de séance et les lancer autant de fois que je veux afin de gagner du temps à la salle et de garder l'historique de mes performances.
+- **US15 (epic)** ✅ : En tant qu'utilisateur, je veux créer des programmes de séance et les lancer autant de fois que je veux afin de gagner du temps à la salle et de garder l'historique de mes performances.
   - **US15.1** ✅ : Modèle et stockage des programmes (répétitions, temps d'effort et repos facultatifs)
   - **US15.2** ✅ : Création et modification d'un programme dans l'app
   - **US15.3** ✅ : Lancement et déroulé d'un programme (formulaire prérempli avec la dernière performance, durée des séries)
   - **US15.4** ✅ : Chrono effort / repos
-  - **US15.5** : Historique par programme
+  - **US15.5** ✅ : Historique par séance, avec filtre par programme et écart avec la fois précédente
 - **US16** ✅ : En tant qu'utilisateur, je veux ajouter du cardio à mes programmes, y compris un circuit (ex : 21-15-9-5) avec la liste de ses exercices, afin que ma séance complète se lance d'un seul bouton.
 - **US17** ✅ : En tant qu'utilisateur, je veux un son différent pour l'effort, le repos et la fin des séries, avec un décompte 3, 2, 1, afin de suivre ma séance sans regarder l'écran.
 

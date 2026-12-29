@@ -219,12 +219,68 @@ describe('Navigation', () => {
     await user.click(screen.getByText('Lancer'));
     await user.click(screen.getByText('Chrono'));
     await user.click(screen.getByRole('link', { name: 'Historique' }));
-    await screen.findByText('Filtrer par date');
+    await screen.findByText('Séances');
 
     expect(screen.getByRole('timer')).toBeVisible();
     for (let phase = 0; phase < 4; phase++) await user.click(screen.getByText('Passer'));
     await user.click(screen.getByText('Saisir ma performance'));
 
     expect(screen.getByLabelText(/durée d'une série/i)).toBeVisible();
+  });
+});
+
+describe('Historique', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    window.location.hash = '#historique';
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  function addRow(performedAt: string, weightKg: number) {
+    addSeries({
+      kind: 'strength',
+      exerciseName: 'Seated Cable Row',
+      bodyPart: 'haut_du_corps',
+      equipmentType: 'machine',
+      weightKg,
+      reps: 12,
+      setsCount: 3,
+      performedAt,
+      sessionId: null,
+    });
+  }
+
+  it('affiche les saisies sans filtre, avec l’écart et la correction dans le détail', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    addRow('2026-12-01T10:00:00.000Z', 35);
+    addRow('2026-12-08T10:00:00.000Z', 40);
+    render(<App />);
+
+    const [latest] = screen.getAllByRole('button', { name: /hors séance/i });
+    await user.click(latest);
+    expect(screen.getByText('40kg × 12 reps × 3 série(s)')).toBeInTheDocument();
+    expect(screen.getByText('+5kg')).toBeInTheDocument();
+
+    await user.click(screen.getByText('Corriger une saisie'));
+    await user.click(screen.getByText('Supprimer'));
+
+    expect(getAllSeries()).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: /hors séance/i })).toHaveLength(1);
+  });
+
+  it('limite la liste à 5 puis en montre plus', async () => {
+    const user = userEvent.setup();
+    for (let day = 1; day <= 7; day++) addRow(`2026-12-0${day}T10:00:00.000Z`, 30);
+    render(<App />);
+
+    expect(screen.getAllByRole('button', { name: /hors séance/i })).toHaveLength(5);
+    await user.click(screen.getByText('Voir plus'));
+    expect(screen.getAllByRole('button', { name: /hors séance/i })).toHaveLength(7);
+    expect(screen.queryByText('Voir plus')).not.toBeInTheDocument();
   });
 });
