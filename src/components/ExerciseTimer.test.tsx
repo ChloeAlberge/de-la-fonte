@@ -33,7 +33,7 @@ describe('ExerciseTimer', () => {
     vi.useRealTimers();
   });
 
-  it('enchaîne les phases avec un signal à chaque changement', () => {
+  it('enchaîne les phases avec un son propre à chacune', () => {
     const onLog = vi.fn();
     render(<ExerciseTimer exercise={plank} onLog={onLog} onClose={() => {}} />);
     expect(screen.getByText('Prépare-toi')).toBeInTheDocument();
@@ -42,19 +42,42 @@ describe('ExerciseTimer', () => {
     advance(5);
     expect(screen.getByText('Effort')).toBeInTheDocument();
     expect(screen.getByRole('timer')).toHaveTextContent('1:00');
-    expect(playSignal).toHaveBeenLastCalledWith(false);
+    expect(playSignal).toHaveBeenLastCalledWith('work');
 
     advance(60);
     expect(screen.getByText('Repos')).toBeInTheDocument();
+    expect(playSignal).toHaveBeenLastCalledWith('rest');
 
     advance(30);
     advance(60);
     expect(screen.getByText('Terminé')).toBeInTheDocument();
-    expect(playSignal).toHaveBeenCalledTimes(4);
-    expect(playSignal).toHaveBeenLastCalledWith(true);
+    expect(playSignal).toHaveBeenLastCalledWith('finished');
 
     fireEvent.click(screen.getByText('Saisir ma performance'));
     expect(onLog).toHaveBeenCalledOnce();
+  });
+
+  it('décompte 3, 2, 1 avant le changement de phase', () => {
+    render(<ExerciseTimer exercise={plank} onLog={() => {}} onClose={() => {}} />);
+
+    for (let second = 0; second < 5; second++) advance(1);
+
+    expect(vi.mocked(playSignal).mock.calls.flat()).toEqual([
+      'countdown',
+      'countdown',
+      'countdown',
+      'work',
+    ]);
+  });
+
+  it('annonce la reprise de l’effort à la fin d’un repos seul', () => {
+    const squat = { ...plank, targetReps: 12, workSeconds: null };
+    render(<ExerciseTimer exercise={squat} onLog={() => {}} onClose={() => {}} />);
+
+    advance(30);
+
+    expect(screen.getByText('Repos terminé')).toBeInTheDocument();
+    expect(playSignal).toHaveBeenLastCalledWith('work');
   });
 
   it('se met en pause et reprend au même point', () => {

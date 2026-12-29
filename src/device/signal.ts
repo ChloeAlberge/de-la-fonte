@@ -1,3 +1,7 @@
+import { SOUNDS, VIBRATIONS, type Note, type SignalName } from './sounds';
+
+const SILENCE = 0.0001;
+
 let audioContext: AudioContext | null = null;
 
 // À appeler depuis un clic : les navigateurs bloquent le son sans action de l'utilisateur.
@@ -8,30 +12,33 @@ export function unlockSound(): void {
   audioContext.resume().catch(() => {});
 }
 
-function beep(context: AudioContext, delaySeconds: number): void {
-  const start = context.currentTime + delaySeconds;
+function playNote(context: AudioContext, note: Note): void {
+  const start = context.currentTime + note.start;
+  const end = start + note.duration;
   const oscillator = context.createOscillator();
   const gain = context.createGain();
 
-  oscillator.type = 'square';
-  oscillator.frequency.value = 880;
-  gain.gain.setValueAtTime(0.25, start);
-  gain.gain.exponentialRampToValueAtTime(0.001, start + 0.2);
+  oscillator.type = note.wave;
+  oscillator.frequency.setValueAtTime(note.frequency, start);
+  if (note.slideTo) oscillator.frequency.exponentialRampToValueAtTime(note.slideTo, end);
+
+  // Attaque et fin progressives, pour éviter les clics
+  gain.gain.setValueAtTime(SILENCE, start);
+  gain.gain.exponentialRampToValueAtTime(note.volume, start + 0.008);
+  gain.gain.setValueAtTime(note.volume, start + note.duration / 2);
+  gain.gain.exponentialRampToValueAtTime(SILENCE, end);
 
   oscillator.connect(gain).connect(context.destination);
   oscillator.start(start);
-  oscillator.stop(start + 0.2);
+  oscillator.stop(end);
 }
 
-// Un bip à chaque changement de phase, trois à la fin.
-export function playSignal(isFinished: boolean): void {
-  const count = isFinished ? 3 : 1;
-
-  // Absent sur iPhone
-  navigator.vibrate?.(Array.from({ length: count * 2 - 1 }, (_, i) => (i % 2 === 0 ? 250 : 100)));
+export function playSignal(name: SignalName): void {
+  // Vibration absente sur iPhone
+  if (VIBRATIONS[name].length > 0) navigator.vibrate?.(VIBRATIONS[name]);
 
   if (!audioContext) return;
-  for (let i = 0; i < count; i++) {
-    beep(audioContext, i * 0.3);
+  for (const note of SOUNDS[name]) {
+    playNote(audioContext, note);
   }
 }

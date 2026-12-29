@@ -64,6 +64,7 @@
   - **US15.4** ✅ : Chrono effort / repos
   - **US15.5** : Historique par programme
 - **US16** ✅ : En tant qu'utilisateur, je veux ajouter du cardio à mes programmes, y compris un circuit (ex : 21-15-9-5) avec la liste de ses exercices, afin que ma séance complète se lance d'un seul bouton.
+- **US17** ✅ : En tant qu'utilisateur, je veux un son différent pour l'effort, le repos et la fin des séries, avec un décompte 3, 2, 1, afin de suivre ma séance sans regarder l'écran.
 
 ## Backlog V2 (hors périmètre proche)
 
