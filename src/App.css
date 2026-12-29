@@ -553,6 +553,24 @@ body:has(.timer-dock) {
   color: var(--color-terminal-green);
 }
 
+.circuit-exercises {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+}
+
+.circuit-exercises li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.circuit-exercises button {
+  margin: 0;
+}
+
 .modal-close {
   position: absolute;
   top: 0.75rem;
@@ -579,6 +597,11 @@ body:has(.timer-dock) {
   font-family: var(--font-terminal);
   font-size: 1.15rem;
   color: var(--color-terminal-green);
+}
+
+.terminal-modal .series-actions button {
+  margin-right: 0;
+  padding: 0.5rem 0.25rem;
 }
 
 .terminal-modal .form-error {

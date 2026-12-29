@@ -7,6 +7,7 @@ import { addProgram, getAllPrograms } from '../storage/programStorage';
 import type { ProgramExercise } from '../models/program';
 
 const cableRow: ProgramExercise = {
+  kind: 'strength',
   exerciseName: 'Seated Cable Row',
   bodyPart: 'haut_du_corps',
   equipmentType: 'machine',
@@ -116,6 +117,40 @@ describe('ProgramSection', () => {
 
     expect(getAllPrograms()[0].exercises).toEqual([
       { ...cableRow, exerciseName: 'Tirage maison', targetReps: 10 },
+    ]);
+  });
+
+  it('ajoute du cardio et un circuit, puis change l’ordre', async () => {
+    const user = userEvent.setup();
+    render(<ProgramSectionWithState />);
+
+    await user.click(screen.getByText('+ Créer un programme'));
+    await user.type(screen.getByLabelText('Nom du programme'), 'Mardi');
+
+    await user.click(screen.getByText('+ Ajouter un exercice'));
+    await user.click(screen.getByText('Cardio'));
+    await user.selectOptions(screen.getByLabelText('Exercice'), 'Circuit');
+    await user.type(screen.getByLabelText('Exercice du circuit'), 'Sit up{Enter}');
+    await user.type(screen.getByLabelText('Exercice du circuit'), 'Russian Twist');
+    await user.click(screen.getByText("Valider l'exercice"));
+    expect(screen.getByText('21-15-9-5, Sit up, Russian Twist')).toBeInTheDocument();
+
+    await user.click(screen.getByText('+ Ajouter un exercice'));
+    await user.selectOptions(screen.getByLabelText('Exercice'), 'Vélo');
+    await user.type(screen.getByLabelText(/durée en minutes/i), '10');
+    await user.click(screen.getByText("Valider l'exercice"));
+    await user.click(screen.getByText('Monter'));
+    await user.click(screen.getByText('Enregistrer le programme'));
+
+    expect(getAllPrograms()[0].exercises).toEqual([
+      { kind: 'cardio', exerciseName: 'Vélo', durationMin: 10, distanceKm: null },
+      {
+        kind: 'cardio',
+        exerciseName: 'Circuit',
+        durationMin: null,
+        distanceKm: null,
+        circuit: { reps: [21, 15, 9, 5], exercises: ['Sit up', 'Russian Twist'] },
+      },
     ]);
   });
 

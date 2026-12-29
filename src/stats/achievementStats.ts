@@ -15,7 +15,7 @@ function countCardioSeries(series: Series[]): number {
 function sumCardioDuration(series: Series[]): number {
   return series
     .filter((s): s is Extract<Series, { kind: 'cardio' }> => s.kind === 'cardio')
-    .reduce((sum, s) => sum + s.durationMin, 0);
+    .reduce((sum, s) => sum + (s.durationMin ?? 0), 0);
 }
 
 function sumCardioDistance(series: Series[]): number {

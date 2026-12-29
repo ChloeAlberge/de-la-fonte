@@ -2,11 +2,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { ExerciseTimer } from './ExerciseTimer';
 import { playSignal } from '../device/signal';
-import type { ProgramExercise } from '../models/program';
+import type { ProgramStrengthExercise } from '../models/program';
 
 vi.mock('../device/signal');
 
-const plank: ProgramExercise = {
+const plank: ProgramStrengthExercise = {
   exerciseName: 'Plank',
   bodyPart: 'haut_du_corps',
   equipmentType: 'poids_du_corps',

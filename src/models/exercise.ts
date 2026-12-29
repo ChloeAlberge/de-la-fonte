@@ -1,3 +1,5 @@
+import { CIRCUIT_NAME } from './circuit';
+
 export type BodyPart = 'haut_du_corps' | 'bas_du_corps' | 'full_body';
 
 export interface ExerciseCatalogEntry {
@@ -162,4 +164,5 @@ export const CARDIO_EXERCISES: string[] = [
   'Randonnée',
   'Escalier / StairMaster',
   'Boxe / Cardio-boxe',
+  CIRCUIT_NAME,
 ];

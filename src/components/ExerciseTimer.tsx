@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { playSignal } from '../device/signal';
 import { useWakeLock } from '../device/useWakeLock';
-import type { ProgramExercise } from '../models/program';
+import type { ProgramStrengthExercise } from '../models/program';
 import {
   buildTimerPhases,
   formatCountdown,
@@ -10,7 +10,7 @@ import {
 } from '../models/timer';
 
 interface ExerciseTimerProps {
-  exercise: ProgramExercise;
+  exercise: ProgramStrengthExercise;
   onLog: () => void;
   onClose: () => void;
 }

@@ -1,4 +1,4 @@
-import type { ProgramExercise } from './program';
+import type { ProgramStrengthExercise } from './program';
 
 export interface TimerPhase {
   kind: 'prep' | 'work' | 'rest';
@@ -17,7 +17,7 @@ const PREP_SECONDS = 5;
 
 // En répétitions : un seul repos, à lancer entre deux séries.
 // En temps sans repos défini : une série à la fois, faute de savoir quand enchaîner.
-export function buildTimerPhases(exercise: ProgramExercise): TimerPhase[] {
+export function buildTimerPhases(exercise: ProgramStrengthExercise): TimerPhase[] {
   const { workSeconds, restSeconds, targetSets } = exercise;
 
   if (workSeconds === null) {
