@@ -37,7 +37,7 @@ export function SeriesList({ series, onSeriesChanged }: SeriesListProps) {
   );
 }
 
-function SeriesListItem({ entry, onChanged }: { entry: Series; onChanged: () => void }) {
+export function SeriesListItem({ entry, onChanged }: { entry: Series; onChanged: () => void }) {
   const [isEditing, setIsEditing] = useState(false);
 
   function handleDelete() {
