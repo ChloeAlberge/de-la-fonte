@@ -1,3 +1,4 @@
+import { findMissing } from './findMissing';
 import type { Program } from '../models/program';
 import type { Session } from '../models/session';
 
@@ -46,4 +47,13 @@ export function endSession(id: string): Session {
   localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(all));
 
   return updated;
+}
+
+// Pour l'import d'une sauvegarde. Renvoie le nombre d'éléments ajoutés.
+export function addMissingSessions(items: Session[]): number {
+  const all = getAllSessions();
+  const missing = findMissing(all, items);
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify([...all, ...missing]));
+
+  return missing.length;
 }

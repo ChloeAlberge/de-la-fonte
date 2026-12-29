@@ -1,3 +1,4 @@
+import { findMissing } from './findMissing';
 import type { NewProgram, Program } from '../models/program';
 
 const PROGRAM_STORAGE_KEY = 'de-la-fonte:programs';
@@ -39,4 +40,13 @@ export function updateProgram(id: string, data: NewProgram): Program {
 export function deleteProgram(id: string): void {
   const filtered = getAllPrograms().filter((p) => p.id !== id);
   localStorage.setItem(PROGRAM_STORAGE_KEY, JSON.stringify(filtered));
+}
+
+// Pour l'import d'une sauvegarde. Renvoie le nombre d'éléments ajoutés.
+export function addMissingPrograms(items: Program[]): number {
+  const all = getAllPrograms();
+  const missing = findMissing(all, items);
+  localStorage.setItem(PROGRAM_STORAGE_KEY, JSON.stringify([...all, ...missing]));
+
+  return missing.length;
 }
