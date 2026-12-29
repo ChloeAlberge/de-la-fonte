@@ -1,52 +1,54 @@
 import { useState } from 'react';
 import { EXERCISE_CATALOG, findBodyPartForExercise, type BodyPart } from '../models/exercise';
-
+ 
 interface ExerciseSelectProps {
   exerciseName: string;
   onExerciseNameChange: (name: string) => void;
   bodyPart: BodyPart | '';
   onBodyPartChange: (bodyPart: BodyPart) => void;
 }
-
+ 
 const CUSTOM_OPTION = '__custom__';
-
+ 
 const FILTER_OPTIONS: { label: string; value: BodyPart | 'all' }[] = [
   { label: 'Tous', value: 'all' },
   { label: 'Haut du corps', value: 'haut_du_corps' },
   { label: 'Bas du corps', value: 'bas_du_corps' },
   { label: 'Full body', value: 'full_body' },
 ];
-
+ 
 export function ExerciseSelect({
   exerciseName,
   onExerciseNameChange,
   bodyPart,
   onBodyPartChange,
 }: ExerciseSelectProps) {
-  const [isCustom, setIsCustom] = useState(false);
+  const [isCustom, setIsCustom] = useState(
+    () => exerciseName !== '' && findBodyPartForExercise(exerciseName) === null
+  );
   const [filter, setFilter] = useState<BodyPart | 'all'>('all');
-
+ 
   const filteredCatalog =
     filter === 'all'
       ? EXERCISE_CATALOG
       : EXERCISE_CATALOG.filter((entry) => entry.bodyPart === filter);
-
+ 
   function handleSelectChange(value: string) {
     if (value === CUSTOM_OPTION) {
       setIsCustom(true);
       onExerciseNameChange('');
       return;
     }
-
+ 
     setIsCustom(false);
     onExerciseNameChange(value);
-
+ 
     const catalogBodyPart = findBodyPartForExercise(value);
     if (catalogBodyPart) {
       onBodyPartChange(catalogBodyPart);
     }
   }
-
+ 
   return (
     <div>
       <div className="exercise-filter-buttons">
@@ -61,7 +63,7 @@ export function ExerciseSelect({
           </button>
         ))}
       </div>
-
+ 
       <label>
         Exercice
         <select
@@ -77,7 +79,7 @@ export function ExerciseSelect({
           <option value={CUSTOM_OPTION}>Autre (personnalisé)</option>
         </select>
       </label>
-
+ 
       {isCustom && (
         <>
           <label>
@@ -89,7 +91,7 @@ export function ExerciseSelect({
               required
             />
           </label>
-
+ 
           <fieldset>
             <legend>Partie du corps</legend>
             <label>
